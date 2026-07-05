@@ -1,0 +1,63 @@
+<main class="page">
+  <mat-card class="cart-card">
+    <div class="loading-box" *ngIf="loading()">
+      <mat-spinner diameter="42"></mat-spinner>
+    </div>
+
+    <mat-card-header class="cart-header">
+      <mat-icon class="cart-icon">shopping_cart</mat-icon>
+      <mat-card-title>Meu Carrinho</mat-card-title>
+      <span class="badge">{{ totalItems() }}</span>
+    </mat-card-header>
+
+    <mat-divider></mat-divider>
+
+    <mat-card-content>
+      <article class="cart-item" *ngFor="let item of items()">
+        <div class="product-icon">
+          <mat-icon>{{ item.icon }}</mat-icon>
+        </div>
+
+        <div class="product-info">
+          <h3>{{ item.name }}</h3>
+          <p>{{ formatCurrency(item.price) }}</p>
+        </div>
+
+        <div class="quantity">
+          <button mat-mini-fab type="button" aria-label="Remover item" (click)="removeItem(item.id)">
+            <mat-icon>remove</mat-icon>
+          </button>
+
+          <strong>{{ item.quantity }}</strong>
+
+          <button mat-mini-fab color="primary" type="button" aria-label="Adicionar item" (click)="addItem(item.id)">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+      </article>
+
+      <section class="total-card">
+        <div>
+          <h3>Total</h3>
+          <p>{{ totalItems() }} itens</p>
+          <small>(quantidade × preço)</small>
+        </div>
+
+        <strong>{{ formatCurrency(total()) }}</strong>
+      </section>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="notification" *ngIf="showNotification()">
+    <mat-icon class="success-icon">check_circle</mat-icon>
+
+    <div>
+      <strong>Total atualizado!</strong>
+      <p>Novo total: {{ formatCurrency(total()) }}</p>
+    </div>
+
+    <button mat-icon-button type="button" aria-label="Fechar notificação" (click)="closeNotification()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </mat-card>
+</main>

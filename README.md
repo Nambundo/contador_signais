@@ -2,6 +2,10 @@
 
 Projeto completo com Angular Material, usando `mat-card`, `mat-icon`, `mat-mini-fab`, `mat-divider` e `mat-spinner`.
 
+Link : https://contador-signais-ccpj.vercel.app/
+
+<img width="607" height="837" alt="Captura de tela 2026-07-05 204623" src="https://github.com/user-attachments/assets/88c137f0-c9ac-4f84-8f45-9c354c448341" />
+
 ## Requisitos atendidos
 
 - `signal` para a lista de itens;
